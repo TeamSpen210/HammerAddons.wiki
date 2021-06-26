@@ -16,6 +16,10 @@ After that, everything should hopefully install automatically.
 
 This installation guide will cover how to install the hammer addons specifically for Portal 2. The methods should work for other games as well, just with different directory names.
 
+## Download HammerAddons
+
+Download the latest release from the [releases tab](https://github.com/TeamSpen210/HammerAddons/releases).
+
 ## Install postcompiler
 
 ### Step 1
