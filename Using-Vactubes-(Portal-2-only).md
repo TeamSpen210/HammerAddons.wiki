@@ -1,5 +1,3 @@
-# Using Vactubes (Portal 2 only)
-
 This addon implements a dynamic vactube system similar to Valve's, including randomised objects, complex junctions and dropper support. This guide will explain the usage of the vactube system.
 
 <br><hr>
