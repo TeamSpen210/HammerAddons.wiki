@@ -6,7 +6,7 @@ An automatic installer is available [in this repository](https://github.com/Darv
 
 Get the [latest release from the repository](https://github.com/DarviL82/HAInstaller/releases/latest). After that, follow the one single step, which is selecting the game where the Addons will be installed:
 
-![image](https://user-images.githubusercontent.com/48654552/120950316-d0d21880-c746-11eb-9cff-81b002a629a6.png)
+![HAInstaller](https://user-images.githubusercontent.com/48654552/126181869-163ab1bf-1774-475a-bafe-199380f38926.gif)
 
 After that, everything should hopefully install automatically.
 
