@@ -4,7 +4,7 @@ An automatic installer is available [in this repository](https://github.com/Darv
 
 ## Using the Installer
 
-Get the [latest release from the repository](https://github.com/DarviL82/HAInstaller/releases/latest). After that, follow the one single step, which is selecting the game where the Addons will be installed:
+Get the [latest release from the repository](https://github.com/DarviL82/HAInstaller/releases/latest). Next, follow the one single step, which is selecting the game where the Addons will be installed:
 
 ![HAInstaller](https://user-images.githubusercontent.com/48654552/126181869-163ab1bf-1774-475a-bafe-199380f38926.gif)
 
