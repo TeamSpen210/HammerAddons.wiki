@@ -7,3 +7,4 @@
 
 * **[Vactubes (Portal 2)](Vactubes)**
 * **[Unified FGD](Unified-FGD)**
+* **[VScript Improvements](VScript)**
