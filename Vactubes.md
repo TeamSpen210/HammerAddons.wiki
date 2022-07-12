@@ -11,7 +11,9 @@ It is possible to move the origin of the entity to any place, so the center of t
 
 ![Setting vactube object centerpoint](vactubes/object_origin.png)
 
-The `Weight` keyvalue will specify the number of extra 'chances' for an object to spawn. This works like a lottery - each cube has this many 'tickets', and then one is chosen randomly each time. If you have two choices with a weight of 9 and 1, the first will be chosen 90% of the time. In this example, I will set this value as 5 for the cube, 2 for the companion cube, and 1 for the turret.
+The *Weight* keyvalue will specify the number of extra 'chances' for an object to spawn. This works like a lottery - each cube has this many 'tickets', and then one is chosen randomly each time. If you have two choices with a weight of 9 and 1, the first will be chosen 90% of the time. In this example, I will set this value as 5 for the cube, 2 for the companion cube, and 1 for the turret.
+
+If you are intending to use the vactube dropper to dispense cubes, it is necersary to set *Cube Model* and *Cube Skin* to the real model used by the `prop_weighted_cube`, so the postcompiler can spawn the appropriate object for the dropper.
 
 ---------------------------------
 
@@ -20,7 +22,7 @@ This entity will define the start of the path that a vactube object will take. T
 
 ![Vactube Start](vactubes/start.png)
 
-The `Object Group` keyvalue offers the option to only spawn the objects inside the group specified for `comp_vactube_object`.
+The `Object Group` keyvalue offers the option to only spawn the objects only from a specific group of `comp_vactube_object`. Normally you only need 
 
 It is possible to specify the minimun and maximun random delay per object spawn, but you can still spawn an object at any time with the `ForceSpawn` input.
 
@@ -31,7 +33,7 @@ A set of this entities will provide a path for the object to follow. This entity
 
 ![Vactube Junction](vactubes/junction.png)
 
-When building a path, there is no need to specify the next junction manually on every segment of the path, since the postcompiler takes care of detecting that automatically (these all still need to be rotated appropriately so the arrows point in the correct direction to be matched up by the compiler). It is still possible to specify the next junction with the `Next junction (optional)` kevvalue, if you wish to have overlapping paths or connect junctions that don't line up. The junction shapes match the vactube models, so you can shift-duplicate the models and change the classname to have corners line up.
+When building a path, there is no need to specify the next junction manually on every segment of the path, since the postcompiler takes care of detecting that automatically. Simply ensure they are rotated appropriately so the arrows point in the correct direction, and roughly line up. It is still possible to specify the next junction with the *Next junction (optional)* kevvalue, if you wish to have overlapping paths or connect junctions that don't line up. The junction shapes match the vactube models, so you can shift-duplicate the models and change the classname to have corners line up.
 
 This is the path I made as an example. I used the splitter type of the junction to split it into two paths.
 
