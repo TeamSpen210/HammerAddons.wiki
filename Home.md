@@ -8,3 +8,4 @@
 * **[Vactubes (Portal 2)](Vactubes)**
 * **[Unified FGD](Unified-FGD)**
 * **[VScript Improvements](VScript)**
+* [`comp_flicker`](comp_flicker)
