@@ -2,6 +2,8 @@
 
 ## **Index**
 * **[Installation](https://github.com/TeamSpen210/HammerAddons/wiki/Installation)**
+* [Configuration](configuration)
+* [Sprite Credits](Sprite-Credits)
 
 ## Features:
 
