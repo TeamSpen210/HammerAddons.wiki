@@ -10,6 +10,7 @@ This is an attempt to document the original source of all the editor sprites, si
 - `comp_entity_mover.vtf`
 - `comp_flicker.vtf`
 - `comp_kv_setter.vtf`
+- `comp_numeric_transition.vtf`
 - `comp_pack.vtf`
 - `comp_pack_rename.vtf`
 - `comp_pack_replace_soundscript.vtf`
@@ -61,6 +62,7 @@ This is an attempt to document the original source of all the editor sprites, si
 - `player_speedmod.vtf`
 - `point_antlion_repellant.vtf`
 - `point_apc_controller.vtf`
+- `point_broadcastclientcommand.vtf` (Based on ABS's icon)
 - `point_laser_target.vtf`
 - `portal_dual.vtf`
 - `ts_book.vtf`
