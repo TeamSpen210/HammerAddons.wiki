@@ -38,6 +38,7 @@ This is an attempt to document the original source of all the editor sprites, si
 - `filter_mass.vtf`
 - `filter_model.vtf`
 - `filter_pellet.vtf`
+- `alternates/filter_damage_type_tspen.vtf`
 - `func_instance_io_proxy.vtf`
 - `info_constraint_anchor.vtf`
 - `info_node_link.vtf`
@@ -46,7 +47,7 @@ This is an attempt to document the original source of all the editor sprites, si
 - `info_target_instructor_hint.vtf`
 - `item_dynamic_resupply.vtf`
 - `keyframe_rope.vtf`
-- `logic_achievement.vtf`
+- `alternates/logic_achievement_tspen.vtf`
 - `logic_eventlistener.vtf`
 - `logic_playmovie.vtf`
 - `logic_player_slowtime.vtf`
@@ -55,6 +56,7 @@ This is an attempt to document the original source of all the editor sprites, si
 - `logic_timescale.vtf`
 - `math_colorblend.vtf`
 - `move_rope.vtf`
+- `npc_heli_avoidsphere.vtf`
 - `paint_sphere.vtf`
 - `phys_constraintsystem.vtf`
 - `phys_convert.vtf`
@@ -92,10 +94,10 @@ This is an attempt to document the original source of all the editor sprites, si
 - `info_map_parameters_versus.vtf`
 - `info_remarkable.vtf`
 - `info_zombie_border.vtf`
-- `keyframe_track.vtf`
+- `alternates/keyframe_track_lazyrares.vtf`
 - `logic_director_query.vtf`
 - `logic_game_event.vtf`
-- `move_keyframed.vtf`
+- `alternates/move_keyframed_lazyrares.vtf`
 - `point_nav_attribute_region.vtf`
 - `sound_mix_layer.vtf`
 - `upgrade_spawn.vtf`
@@ -113,13 +115,14 @@ These are copies from various games, where the icon wasn't copied to all the gam
 - `env_entity_maker.vtf`
 - `func_instance_parms.vtf`
 - `math_remap.vtf`
-- `npc_enemyfinder.vtf` (Source 2)
+- `alternates/npc_enemyfinder_source2.vtf` (Source 2)
 - `env_global.vtf`
 - `env_texturetoggle.vtf`
 - `logic_autosave.vtf`
 - `logic_active_autosave.vtf`
 - `info_gamemode.vtf` (L4D2)
 - `game_end.vtf`
+- `info_npc_spawn_destination.vtf`
 - `light_environment.vtf`
 - `scripted_sentence.vtf`
 
@@ -131,13 +134,13 @@ These are copies from various games, where the icon wasn't copied to all the gam
 ## [TS2DO](http://halflife2.filefront.com/file/HalfLife_2_Upgraded_Base_FGDs;48139)
 - [Archive.org link](https://web.archive.org/web/20061016042908/http://hl2sdk.gigcities.com:80/files/fgd_ts2do_ep1.zip)
 - `info_camera_link.vtf`
-- `ts2do/env_ar2explosion.vtf`
+- `alternates/env_ar2explosion_ts2do.vtf`
 - `ts2do/env_credits.vtf`
 - `ts2do/env_message.vtf`
-- `ts2do/env_starfield.vtf`
+- `alternates/env_starfield_ts2do.vtf`
 - `ts2do/game_score.vtf`
 - `ts2do/point_hurt.vtf`
-- `ts2do/script_intro.vtf`
+- `alternates/script_intro_ts2do.vtf`
 
 ## [A Boojum Snark's TF2 Mapping Resource Pack](https://tf2maps.net/downloads/ultimate-mapping-resource-pack.510/)
 License agreement no longer applies [from this post](https://tf2maps.net/threads/ultimate-mapping-resource-pack.4674/page-42#post-437940)
@@ -180,6 +183,70 @@ License agreement no longer applies [from this post](https://tf2maps.net/threads
 - `ficool2/tf_point_nav_interface.vtf`
 - `ficool2/training_annotation.vtf`
 - `ficool2/wheel_of_doom.vtf`
+
+# Vizzys
+- `vizzys/ai_goal_actbusy.vtf`
+- `vizzys/ai_goal_operator.vtf`
+- `vizzys/env_alyxemp.vtf`
+- `vizzys/env_ar2explosion.vtf`
+- `vizzys/env_break_shooter.vtf`
+- `vizzys/env_closecaption.vtf`
+- `vizzys/env_particlescript.vtf`
+- `alternates/env_rotorwash_emitter_vizzys.vtf`
+- `vizzys/env_starfield.vtf`
+- `vizzys/filter_activator_hintgroup_vizzys.vtf`
+- `alternates/filter_activator_mass_greater.vtf`
+- `vizzys/filter_activator_squad.vtf`
+- `vizzys/filter_combineball_type.vtf`
+- `vizzys/filter_damage_type.vtf`
+- `vizzys/filter_enemy.vtf`
+- `vizzys/game_globalvars.vtf`
+- `vizzys/info_darknessmode_lightsource.vtf`
+- `alternates/info_intermission_vizzys.vtf`
+- `vizzys/info_node_link_filtered.vtf`
+- `vizzys/info_node_link_logic.vtf`
+- `vizzys/info_node_link_oneway.vtf`
+- `vizzys/info_overlay_transition.vtf`
+- `vizzys/info_player_view_proxy.vtf`
+- `vizzys/info_radar_target.vtf`
+- `vizzys/info_snipertarget.vtf`
+- `vizzys/info_target_gunshipcrash.vtf`
+- `vizzys/info_target_helicopter_crash.vtf`
+- `alternates/info_target_instructor_hint_vizzys.vtf`
+- `vizzys/info_target_vehicle_transition.vtf`
+- `vizzys/info_teleporter_countdown.vtf`
+- `vizzys/info_template_link_controller.vtf`
+- `vizzys/keyframe_track.vtf`
+- `vizzys/logic_achievement.vtf`
+- `alternates/logic_active_autosave_vizzys.vtf`
+- `alternates/logic_eventlistener_vizzys.vtf`
+- `vizzys/logic_measure_direction.vtf`
+- `vizzys/logic_mirror_movement.vtf`
+- `vizzys/logic_modelinfo.vtf`
+- `alternates/logic_register_activator_vizzys.vtf`
+- `vizzys/mapbase_manifest.vtf`
+- `vizzys/move_keyframed.vtf`
+- `vizzys/npc_antlion_template_maker.vtf`
+- `vizzys/npc_enemyfinder.vtf`
+- `vizzys/npc_enemyfinder_combinecannon.vtf`
+- `alternates/npc_heli_avoidsphere_vizzys.vtf`
+- `vizzys/npc_hunter_maker.vtf`
+- `vizzys/phys_magnet.vtf`
+- `alternates/phys_ragdollmagnet_vizzys.vtf`
+- `alternates/point_antlion_repellant_vizzys.vtf`
+- `vizzys/point_advanced_finder.vtf`
+- `vizzys/point_bugbait.vtf`
+- `vizzys/point_combine_ball_launcher.vtf`
+- `vizzys/point_copy_size.vtf`
+- `vizzys/point_event.vtf`
+- `vizzys/point_flesh_effect_target.vtf`
+- `vizzys/point_glow.vtf`
+- `vizzys/point_radiation_source.vtf`
+- `vizzys/point_ragdollboogie.vtf`
+- `vizzys/script_intro.vtf`
+- `alternates/scripted_target_vizzys.vtf`
+- `alternates/skybox_swapper_vizzys.vtf`
+- `vizzys/vgui_screen.vtf`
 
 # Ficool2 
 Not sure how many of these were made by Ficool, and which come from elsewhere.
@@ -237,7 +304,7 @@ Not sure how many of these were made by Ficool, and which come from elsewhere.
 - `ficool2/filter_activator_mass_greater.vtf`
 - `ficool2/filter_activator_tfteam.vtf`
 - `ficool2/filter_base.vtf`
-- `ficool2/filter_enemy.vtf`
+- `alternates/filter_enemy.vtf`
 - `ficool2/filter_tf_player_can_cap.vtf`
 - `ficool2/func_fish_pool.vtf`
 - `ficool2/game_gib_manager.vtf`
@@ -251,7 +318,6 @@ Not sure how many of these were made by Ficool, and which come from elsewhere.
 - `ficool2/hightower_teleport_vortex.vtf`
 - `ficool2/info_lighting_relative.vtf`
 - `ficool2/info_mass_center.vtf`
-- `ficool2/info_npc_spawn_destination.vtf`
 - `ficool2/info_null.vtf`
 - `ficool2/info_populator.vtf`
 - `ficool2/instanced_scripted_scene.vtf`
