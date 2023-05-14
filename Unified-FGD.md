@@ -85,8 +85,9 @@ The following types are supported:
 * `mat`, `material`: Specifies a `.vmt` material. The `materials/` prefix and `.vmt` extension are added automatically.
 * `tex`, `texture`: Specifies a `.vtf` texture. The `materials/` prefix and `.vtf` extension are added automatically.
 * `scene`, `choreo`: Specifies a `.vcd` choreo scene. Currently not yet implemented.
-* `mdl`, `model`: Specifies a `.mdl` model, along with the other required files.
+* `mdl`, `model`: Specifies a `.mdl` model, along with the other required files. For this type, a path like `models/some_prop.mdl#2,3,8` allows specifying that only certain skins are required. If not specified, all skins are included.
 * `break_chunk`: Specifies special names for generic gibs defined in `scripts/propdata.txt`, like `CeilingTile` and `WoodChunks`.
+* `weapon_script`: Specifies the path to a weapon script file, defining viewmodels, sounds and similar values.
 
 ## Resource tags:
 These are the current list of tags required. Unlike the regular list, we only need them to distinguish different engine versions which have different behaviour for the same entity:
