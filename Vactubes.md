@@ -56,4 +56,7 @@ Here, I replaced the last junctions with end points.
 
 For droppers, place the supplied `instances/cubedropper/dropper_vactube.vmf` instance, and run a path up to the vactube end entity in the top. Place a `prop_weighted_cube` inside the dropper to specify which cube type it will spawn. The specific route leading to the dropper will be detected and only replacement cubes will be sent this way. Add a splitter just before the dropper, so the tube can have decorative items flowing through it constantly. 
 
-To avoid visual collisions, you may want to turn off the automatic spawning on one or more spawn points, then use the outputs on a junction to manually spawn objects in sync with another path.
+![Vactube Dropper Layout](vactubes/dropper_placement.png)
+
+## Handling crossovers.
+If tubes are setup with two paths that cross each other, the default random spawning will cause objects to visually pass through each other. If this is sufficently noticable, a solution is to synchronise the spawn points. Turn off the spawning timer on all but one `comp_vactube_start`, then use the outputs on a junction to manually spawn objects from the other starts. Increase the delay on the timer to make some space between the objects, then adjusting the delay on the output so the objects don't overlap anymore.
