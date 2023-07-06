@@ -9,7 +9,7 @@
 
 * **[`comp_flicker`](comp_flicker)**
 * **[General Tweaks](Tweaks)**
-* **[Propcombine](propcombine)
+* **[Propcombine](propcombine)**
 * **[Unified FGD](Unified-FGD)**
 * **[Vactubes (Portal 2)](Vactubes)**
 * **[VScript Improvements](VScript)**
