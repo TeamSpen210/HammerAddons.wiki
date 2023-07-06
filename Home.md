@@ -7,8 +7,9 @@
 
 ## Features:
 
-* **[Vactubes (Portal 2)](Vactubes)**
-* **[Unified FGD](Unified-FGD)**
-* **[VScript Improvements](VScript)**
 * **[`comp_flicker`](comp_flicker)**
 * **[General Tweaks](Tweaks)**
+* **[Propcombine](propcombine)
+* **[Unified FGD](Unified-FGD)**
+* **[Vactubes (Portal 2)](Vactubes)**
+* **[VScript Improvements](VScript)**
