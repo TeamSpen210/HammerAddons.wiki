@@ -1,4 +1,4 @@
-# VScript Improvments
+# VScript Improvements
 
 HammerAddons has a number of features aimed at improving the experience of using VScript in entities, mainly by automatically generating and packing `.nut` script files. Note that these are automatically deduplicated, so entities with the same configuration will reuse the files. You can identify the generated scripts by their name - `scripts/vscripts/inject/INJECT_<random characters>.nut`.
 
