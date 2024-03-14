@@ -54,6 +54,65 @@ The `ENGINE` tag is used for a number of special purposes, mainly to indicate if
 * `appliesto(-engine)` is used to indicate so-called "internal" entities like `func_detail` that are removed during compilation, and so don't appear ingame. This allows code to know that it not appearing in game dumps is fine.
 * `appliesto(engine)` can be used to define "hidden" entities which do exist, but aren't usually placed by a mapper directly. For example the `player` entity would be marked this way. This prevents it from being exported into the normal FGD. 
 
+# Snippets
+
+Snippets are a system that allows reusing sections of the file to reduce duplication. When read in, they get expanded to a full definition. The syntax is in two parts, the definition and usage.
+
+Definitions are as follows:
+```js
+@snippet type "somename" = ...
+```
+The name is a unique identifier for this bit of data. The type specifies what sort of section this is, and controls what appears after the `=`. Once a snippet is defined, it can be used by writing `#snippet "somename"` in a relevant location in the file.
+
+The current snippet types are as follows:
+
+## `description` / `desc`
+This type comprises a long description, and can be used in an entity header or the end of a keyvalue/IO definition to reuse a description multiple times.
+
+## `choices` / `spawnflags`
+These correspond to the ` = [...]` array of options for these keyvalue types, and can be used to reuse them in multiple locations. The `#snippet` can be used directly after the `=` at the end of a keyvalue, or inside the `[]` brackets to have the options added onto a larger list.
+
+## `keyvalues` / `kv` / `input` / `output`
+This is an entire keyvalue or IO definition, allowing it to be inserted in a specific location in an entity definition.
+
+Here is an example of various snippet types:
+```js
+@snippet description "SomeDescription" = "A long description that might " +
+"be used multiple times."
+
+@snippet choices "Binary" = [
+	0: "No"
+	1: "Yes"
+]
+
+@snippet choices "Ternary" = [
+	#snippet Binary
+	-1: "Missing"
+]
+
+@snippet input "KillEnt" = Kill(void) : "Kill the entity."
+
+@snippet keyvalue "Enable" = enabled(choices) : "Enabled" : #snippet "SomeDescription" = #snippet Ternary
+
+
+@PointClass base(BaseEntityPoint) = sample_entity
+[
+	disabled(choices) : "Disabled" : #snippet "SomeDescription" = [
+		#snippet Ternary
+		2: "Extra value"
+	]
+	#snippet keyvalue Enable  // Appears in between these, unlike a base.
+	message(string) : "Message"
+
+	#snippet input "KillEnt"
+]
+
+@PointClass = another_entity
+[
+	#snippet input KillEnt
+]
+```
+
 
 # Resource definitions
 In addition to tags, this repository includes `@resources` definitions for entities, to specify the resources (materials, models, sounds etc) that the entity is coded to use automatically. This allows packing of resources in more unusual circumstances. The definition looks like so:
