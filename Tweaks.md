@@ -10,6 +10,15 @@ The parent name keyvalue allows additionally specifying an attachment point to a
 ## Damage Type improvements 
 Damage type values allow controlling a number of different behaviours, by setting various bits in the type number. To make this easier, additional keyvalues have been added to separate these flags from the main damage type. During compilation these will all be combined.
 
+
+## Inverted Booleans
+Boolean keyvalues (yes/no) which have been set to `!0`/`!1` will have their values inverted to `1`/`0` respectively. This allows for setting the keyvalue to `!$var` to invert the behaviour of this variable. This can be especially useful if two entities should be configured together, but their keyvalues are opposite to each other.
+
+------------------------------
+
+# Entity-Specific Changes
+
+
 ## `func_physbox` Mass Override
 
 Physboxes use a mass computed from the brush geometry, which often ends up being incredibly high. The entity provides a mass scale, but this is rather inconvenient. With the postcompiler, you can now set a mass directly to entirely override the computed mass.
