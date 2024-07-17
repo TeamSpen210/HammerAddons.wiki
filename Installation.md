@@ -1,6 +1,7 @@
+<!-- Auto installer is currently broken
 # Automatic Installer
 
-An automatic installer is available [in this repository](https://github.com/DarviL82/HAInstaller) as a standalone executable.
+An **unofficial** automatic installer is available [in this repository](https://github.com/DarviL82/HAInstaller) as a standalone executable.
 
 ## Using the Installer
 
@@ -11,7 +12,7 @@ Get the [latest release from the repository](https://github.com/DarviL82/HAInsta
 After that, everything should hopefully install automatically.
 
 <hr>
-
+-->
 # Manual Installation
 
 This installation guide will cover how to install the hammer addons specifically for Portal 2. The methods should work for other games as well, just with different directory names.
