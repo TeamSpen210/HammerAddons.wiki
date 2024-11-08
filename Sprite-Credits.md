@@ -103,10 +103,10 @@ This is an attempt to document the original source of all the editor sprites, si
 - `upgrade_spawn.vtf`
 - `weapon_item_spawn.vtf`
 
-## Luke18033 (contributed directly to this repo)
+## vRadExe/Kelsey (contributed directly to this repo)
 - `skybox_swapper.vtf`
 - `energy_ball.vtf`
-- `ficool2/point_bonusmaps_accessor.vtf`
+- `point_bonusmaps_accessor.vtf`
 - `env_portal_credits.vtf`
 - `info_player_ping_detector.vtf`
 
