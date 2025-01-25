@@ -41,6 +41,20 @@ Tags mainly are used to match the specific game which will be exported, as well 
 * `PROPPER`: Set on all the pseudo-entities used for Propper support.
 *  `ENGINE`: This tag is used for some very special situations, see [below](#the-engine-tag).
 
+## File Layout and Parse Order
+The unified FGD database is split into individual files for each entity. If duplicate definitions occur, the order in which files are parsed could affect the final result. Some special functionality is implemented to avoid this.
+
+- Entity bases are not evaluated immediately, but evaluated after all files are parsed. Checks are done to ensure two files do not define ents with the same name (but it is permitted to do so within the same file).
+- Only snippets within the `snippets/` folder are shared - for all other files, snippets are local to that file (but override shared ones).
+- The additional "extra" FGD folder is not isolated, and can overwrite all defintions (or use `@ExtendClass`).
+
+The full parse order is as follows:
+- Base `snippets/` folder
+- Any extra files named `snippet_XXX.fgd`
+- Auto Visgroups config file
+- All other base files
+- All other extra files
+
 ## Additional "helpers"
 The syntax uses two additional `helper()` commands in the header of entities. Neither are inherited through `base()`.
 
@@ -60,9 +74,14 @@ Snippets are a system that allows reusing sections of the file to reduce duplica
 
 Definitions are as follows:
 ```js
-@snippet type "somename" = ...
+@snippet type replace "somename" = ...
 ```
-The name is a unique identifier for this bit of data. The type specifies what sort of section this is, and controls what appears after the `=`. Once a snippet is defined, it can be used by writing `#snippet "somename"` in a relevant location in the file.
+The name is a unique identifier for this bit of data. The type specifies what sort of section this is, and controls what appears after the `=`. Once a snippet is defined, it can be used by writing `#snippet "somename"` in a relevant location in the file. 
+
+`replace` is an optional keyword - if specified, this
+snippet must already exist, and this definition will overwrite the existing one.
+Otherwise for most types it is an error to define the same name twice. This is
+intended to be used in "extra" FGD definitions to override regular snippets.
 
 The current snippet types are as follows:
 
@@ -73,7 +92,9 @@ This type comprises a long description, and can be used in an entity header or t
 These correspond to the ` = [...]` array of options for these keyvalue types, and can be used to reuse them in multiple locations. The `#snippet` can be used directly after the `=` at the end of a keyvalue, or inside the `[]` brackets to have the options added onto a larger list.
 
 ## `keyvalues` / `kv` / `input` / `output`
-This is an entire keyvalue or IO definition, allowing it to be inserted in a specific location in an entity definition.
+This is an entire keyvalue or IO definition, allowing it to be inserted in a specific location in an entity definition. Multiple definitions can be specified
+for these - when inserted, all values will be added together. As a shorthand,
+the value can be wrapped in `[]` to allow specifying the whole block together.
 
 Here is an example of various snippet types:
 ```js
@@ -86,14 +107,23 @@ Here is an example of various snippet types:
 ]
 
 @snippet choices "Ternary" = [
-	#snippet Binary
+	#snippet Binary // Merges the values.
 	-1: "Missing"
 ]
 
+// These two are combined, both are added.
 @snippet input "KillEnt" = Kill(void) : "Kill the entity."
+@snippet input "KillEnt" = Resurrect(void) : "Saves the entity from death."
+
+// This is a shorthand to specify a full block.
+@snippet output "UserOutputs" = [
+	OnUser1(void) : "User1"
+	OnUser2(void) : "User2"
+]
 
 @snippet keyvalue "Enable" = enabled(choices) : "Enabled" : #snippet "SomeDescription" = #snippet Ternary
 
+@snippet description replace "SomeDescription" = "Changes the existing description."
 
 @PointClass base(BaseEntityPoint) = sample_entity
 [
@@ -105,6 +135,7 @@ Here is an example of various snippet types:
 	message(string) : "Message"
 
 	#snippet input "KillEnt"
+	#snippet output "UserOutputs" // Adds both at once.
 ]
 
 @PointClass = another_entity
