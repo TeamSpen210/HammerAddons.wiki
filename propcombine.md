@@ -9,7 +9,7 @@ need to be built.
 
 To generate new models, the geometry and physics mesh SMDs are required. If the originals are available, the `propcombine_qc_folder` config option can be used to specify the source location. Otherwise, an included copy of [Crowbar](https://github.com/ZeqMacaw/Crowbar) will be used to decompile each model as required. This initially will take some time, but once done the decompiled copies will be reused for future compiles.
 
-## Eligable Groups
+## Eligible Groups
 
 Only some props can be combined with each other. During rendering, each material in a prop is mostly drawn seperately, so there is little benefit to merging props with dissimilar materials. For that reason, only props with matching skins will be merged (taking into considation which skin number is chosen). To preserve the same appearance, props also have to have most other keyvalues match exactly - tint, shadow options, etc. However, lighting origin and fade distances are ignored entirely since they're not really meaningful for a group of props. The model scale and collisions can be set individually per-prop, and will be combined as appropriate. In particular, using a bounding box collision can be useful to simplify the collision for each sub-prop.
 

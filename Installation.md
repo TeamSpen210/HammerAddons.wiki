@@ -15,29 +15,29 @@ In hammer, open the expert compiler menu and add a new step to the compile confi
 > [!TIP]
 > To open the expert compiler menu, you'll need to load a map first. Once you've loaded a map, open the expert compiler menu by pressing `File > Run Map` or F9 then pressing `Expert...`. If you don't see this appear, you're likely already in the exxpert compiler menu.
 
-![Image showcasing where the "new" button is located in the compile dialog. Many people seem to not be able to find it, so this illustration should hopefully make it clear](../install/expert-compile-add.png)
+![Image showcasing where the "new" button is located in the compile dialog. Many people seem to not be able to find it, so this illustration should hopefully make it clear](install/expert-compile-add.png)
 
 ### Step 2
 Move the new step underneath the `vbsp` step.
 > [!TIP]
 > **Post**compiler means it runs after (**_post_**) the bsp step.
 
-![The viewer can hereby see which button is used to move the step around](../install/expert-compile-postvbsp.png)
+![The viewer can hereby see which button is used to move the step around](install/expert-compile-postvbsp.png)
 
 ### Step 3
 Select the empty step and set the command to `Executable`.
 
-![This image illustrates where one can select the setting "executable"](../install/expert-compile-set-executable.png)
+![This image illustrates where one can select the setting "executable"](install/expert-compile-set-executable.png)
 
 ### Step 4
 Navigate to `postcompiler.exe` inside the extracted folder.
 
-![Yes it's dark theme](../install/browse-postcompiler.png)
+![Yes it's dark theme](install/browse-postcompiler.png)
 
 ### Step 5
 Set the command parameters to `--propcombine $path/$file`. Make sure the step is ticked on. That's it!
 
-![Shows how to copy paste stuff from the readme](../install/expert-compile-set-argv.png)
+![Shows how to copy paste stuff from the readme](install/expert-compile-set-argv.png)
 
 > [!TIP]
 > If you want to copy the postcompiler exe elsewhere, note that it requires the `binaries` and `transforms` folders to be present alongside it to function.
@@ -120,7 +120,7 @@ An **unofficial** automatic installer is available [in this repository](https://
 
 Get the [latest release from the repository](https://github.com/DarviL82/HAInstaller/releases/latest). Next, follow the one single step, which is selecting the game where the Addons will be installed:
 
-![HAInstaller](../install/darvil-installer.gif)
+![HAInstaller](install/darvil-installer.gif)
 
 After that, everything should hopefully install automatically.
 
