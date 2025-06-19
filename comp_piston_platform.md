@@ -4,14 +4,14 @@ This logic entity manages a set of brush entities to control a set of pistons, l
 
 
 ### Setup
-The entity expects a certain setup of either `func_door` or `func_movelinear` brushes for the pistons. An example prefab is provided, but you'll want to alter it based on the desired heights required.
+The entity expects a certain setup of either `func_door` or `func_movelinear` brushes for the pistons. <!-- An example prefab is provided, but you'll want to alter it based on the desired heights required. --> 
 * The pistons should be placed in their starting position, then set to move up/down the appropriate distance for their segment. 
 * Parent each to the previous (in the direction of the anchor). 
 * Each should be solid (so they stop if blocked), and the topmost one can include the platform surface.
 * Models should be parented to their brush as normal. 
 * Don't set movement sounds - this is triggered externally to prevent start/stop sounds triggering after each individual segment. 
-  In this case you can leave the first few piston keys blank to allow the `MoveToX` inputs to correspond better to the target length.
 * If the piston never fully retracts, those should probably be `prop_static` and `func_detail`.
+  In this case you can leave the first few piston keys blank to allow the `MoveToX` inputs to correspond better to the target length.  
 * Any extra segments at the top that don't actually extend should be merged into the top piston, for efficiency.
 * More than 5 segments will work, but you'll need to turn off "SmartEdit", then add the piston keys yourself.
 
