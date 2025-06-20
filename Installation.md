@@ -46,6 +46,7 @@ Set the command parameters to `--propcombine $path/$file`. Make sure the step is
 
 To install the custom FGDs for a game, copy and paste the relevant `.fgd` file from the extracted folder into the game's `bin` folder.
 Provided is a list of each supported game and the `.fgd` which the game uses:
+
 | Game Name                        | `.fgd` Name      |
 | :------------------------------: | :--------------: |
 | Alien Swarm                      | `asw.fgd`        |
