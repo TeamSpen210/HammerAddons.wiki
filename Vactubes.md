@@ -13,7 +13,7 @@ It is possible to move the origin of the entity to any place, so the center of t
 
 The *Weight* keyvalue will specify the number of extra 'chances' for an object to spawn. This works like a lottery - each cube has this many 'tickets', and then one is chosen randomly each time. If you have two choices with a weight of 9 and 1, the first will be chosen 90% of the time. In this example, I will set this value as 5 for the cube, 2 for the companion cube, and 1 for the turret.
 
-If you are intending to use the vactube dropper to dispense cubes, it is necersary to set *Cube Model* and *Cube Skin* to the real model used by the `prop_weighted_cube`, so the postcompiler can spawn the appropriate object for the dropper.
+If you are intending to use the vactube dropper to dispense cubes, it is necessary to set *Cube Model* and *Cube Skin* to the real model used by the `prop_weighted_cube`, so the postcompiler can spawn the appropriate object for the dropper. This allows the model used in the vactubes to be a lower-res version, since the player will never clearly see it.
 
 ---------------------------------
 
@@ -54,9 +54,22 @@ Here, I replaced the last junctions with end points.
 
 ----------------------------------
 
-For droppers, place the supplied `instances/cubedropper/dropper_vactube.vmf` instance, and run a path up to the vactube end entity in the top. Place a `prop_weighted_cube` inside the dropper to specify which cube type it will spawn. The specific route leading to the dropper will be detected and only replacement cubes will be sent this way. Add a splitter just before the dropper, so the tube can have decorative items flowing through it constantly. 
+For droppers, place the supplied `instances/cubedropper/dropper_vactube.vmf` instance, and run a path up to the vactube end entity in the top. Place a `prop_weighted_cube` inside the dropper to specify which cube type it will spawn. 
+The specific route leading to the dropper will be detected and only replacement cubes will be sent this way. 
+It is recommended to a splitter just before the dropper, so the tube can have decorative items flowing through it constantly.
 
 ![Vactube Dropper Layout](vactubes/dropper_placement.png)
 
 ## Handling crossovers.
-If tubes are setup with two paths that cross each other, the default random spawning will cause objects to visually pass through each other. If this is sufficently noticable, a solution is to synchronise the spawn points. Turn off the spawning timer on all but one `comp_vactube_start`, then use the outputs on a junction to manually spawn objects from the other starts. Increase the delay on the timer to make some space between the objects, then adjusting the delay on the output so the objects don't overlap anymore.
+If tubes are setup with two paths that cross each other, the default random spawning will cause objects to visually pass through each other. If this is sufficently noticable, a solution is to synchronise the spawn points. 
+Turn off the spawning timer on all but one `comp_vactube_start`, then use the outputs on a junction to manually spawn objects from the other starts. 
+Increase the delay on the timer to make some space between the objects, then adjusting the delay on the output so the objects don't overlap anymore. 
+Alternatively use `comp_vactube_sensor` to fire outputs from anywhere along the path.
+
+## Scanners
+Vactubes feature scanner devices which display objects as they pass. To add these, simply place `prop_dynamic`s with TV models onto pipes in the path, optionally with the 'spinner' model as well. 
+They will be detected and triggered appropriately. On each `comp_vactube_object`, set which skin to show.
+
+The original TV models are inconsistent with completely different skins on the horizontal and vertical variants. 
+It is recommended to use the supplied `vacum_scannner_tv_horiz_new` models, which have consistent skins and the missing options.
+Additionally, the `comp_vactube_start` has an option to determine whether TVs will reset to blank when objects disappear, or stay showing the last object forever.
