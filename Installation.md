@@ -2,7 +2,7 @@
 
 This installation guide will cover how to install **Hammer Addons**.
 > [!NOTE]
-> Hammer Addons comes pre-installed with (all?) games using the Strata Source branch of source. Installation instructions for these games will not be provided.
+> A fork of Hammer Addons comes pre-installed with all games based on Strata Source. Installation instructions for these games will not be provided.
 
 ## Download HammerAddons
 
@@ -106,9 +106,8 @@ Here is an example with Portal 2:
 }
 ```
 
-> [!CAUTION]
-> Garry's Mod users need to be aware that the game doesn't use `gameinfo.txt` anymore. Instead, `cfg/mount.cfg` should be used.  
-> Reported by [#292](https://github.com/TeamSpen210/HammerAddons/issues/292).
+> [!IMPORTANT]
+> Garry's Mod doesn't use `gameinfo.txt` anymore, so this won't work. Instead, `cfg/mount.cfg` should be used.
 
 That should be it!
 
