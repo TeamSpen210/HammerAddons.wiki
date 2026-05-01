@@ -1,6 +1,6 @@
 # Propcombine
 
-Inspired by the feature in CSGO, the postcompiler includes the ability to nearby static props together into a single combined model. This can significantly improve performance at the cost of file size, by avoiding the need to set up rendering for each prop. The system uses the source files for the models, generates new SMDs and QCs, then calls `studiomdl` on the fly.
+Inspired by the feature in CSGO, the postcompiler includes the ability to combine nearby static props together into a single model. This can significantly improve performance at the cost of file size, by avoiding the need to set up rendering for each prop. The system uses the source files for the models, generates new SMDs and QCs, then calls `studiomdl` on the fly.
 
 Models are cached and reused for the next compile of the map, so usually only a few changed groups
 need to be built.
@@ -11,7 +11,7 @@ To generate new models, the geometry and physics mesh SMDs are required. If the 
 
 ## Eligible Groups
 
-Only some props can be combined with each other. During rendering, each material in a prop is mostly drawn seperately, so there is little benefit to merging props with dissimilar materials. For that reason, only props with matching skins will be merged (taking into considation which skin number is chosen). To preserve the same appearance, props also have to have most other keyvalues match exactly - tint, shadow options, etc. However, lighting origin and fade distances are ignored entirely since they're not really meaningful for a group of props. The model scale and collisions can be set individually per-prop, and will be combined as appropriate. In particular, using a bounding box collision can be useful to simplify the collision for each sub-prop.
+Only some props can be combined with each other. During rendering, each material in a prop is mostly drawn separately, so there is little benefit to merging props with dissimilar materials. For that reason, only props with matching skins will be merged (taking into considation which skin number is chosen). To preserve the same appearance, props also have to have most other keyvalues match exactly - tint, shadow options, etc. However, lighting origin and fade distances are ignored entirely since they're not really meaningful for a group of props. The model scale and collisions can be set individually per-prop, and will be combined as appropriate. In particular, using a bounding box collision can be useful to simplify the collision for each sub-prop.
 
 ## Manual Grouping
 
