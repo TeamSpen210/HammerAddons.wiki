@@ -1,4 +1,3 @@
-# Linuxoids, WAKE UP !!!
 # Installing HammerAddons' postcompiler on linux guide.
 
 I finally managed to lock TeamSpen in my basement, so he explain in detail how to launch postcompiler on linux.
