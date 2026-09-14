@@ -2,13 +2,16 @@
 
 This installation guide will cover how to install **Hammer Addons**.
 > [!NOTE]
-> A fork of Hammer Addons comes pre-installed with all games based on Strata Source. Installation instructions for these games will not be provided.
+> HammerAddons comes preinstalled and preconfigured with all games based on Strata Source, so it is not necessary to manually install there.
 
 ## Download HammerAddons
 
 Download the latest release from the [releases tab](https://github.com/TeamSpen210/HammerAddons/releases). Extract the contents to somewhere convenient, for example to a `HammerAddons` folder inside your steam library directory. It doesn't matter where, just note down the file path. This way multiple games can reuse the same install.
 
 ## Install postcompiler
+
+> [!NOTE]
+> If you are using Hammer through Wine on Linux, this won't work. See [[Linux Installation]] for a workaround.
 
 ### Step 1
 In hammer, open the expert compiler menu and add a new step to the compile configuration.
@@ -35,14 +38,16 @@ Navigate to `postcompiler.exe` inside the extracted folder.
 ![Yes it's dark theme](install/browse-postcompiler.png)
 
 ### Step 5
-Set the command parameters to `--propcombine $path/$file`. Make sure the step is ticked on. That's it!
+Set the command parameters to `$path/$file`. Make sure the step is ticked on. That's it!
+
+You can optionally add `--propcombine` before this to enable [[static prop combine|propcombine]], and/or `--nopack` to disable auto-packing for specific compile configurations where you might not want it (e.g. fast compile). These should be separated by spaces.
 
 ![Shows how to copy paste stuff from the readme](install/expert-compile-set-argv.png)
 
 > [!TIP]
 > If you want to copy the postcompiler exe elsewhere, note that it requires the `binaries` and `transforms` folders to be present alongside it to function.
 
-## Install custom fgd
+## Install custom FGD
 
 To install the custom FGDs for a game, copy and paste the relevant `.fgd` file from the extracted folder into the game's `bin` folder.
 Provided is a list of each supported game and the `.fgd` which the game uses:
