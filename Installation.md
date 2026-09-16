@@ -10,7 +10,7 @@ Download the latest release from the [releases tab](https://github.com/TeamSpen2
 
 ## Install postcompiler
 
-> [!NOTE]
+> [!important]
 > If you are using Hammer through Wine on Linux, this won't work. See [[Linux Installation]] for a workaround.
 
 ### Step 1
