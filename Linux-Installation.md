@@ -1,83 +1,64 @@
-# Installing HammerAddons' postcompiler on linux guide.
+Due to a bug in Wine, the Windows version of the postcompiler will crash on startup when run through it, so the native Linux version must be used instead. This poses a problem for running the postcompiler through Hammer's compile configurations though, as Hammer (itself running in Wine) cannot execute the native version directly - and even if it could, file paths would be in Windows format, while the native version expects Unix paths.
 
-I finally managed to lock TeamSpen in my basement, so he explain in detail how to launch postcompiler on linux.
-Yes it works on linux natively.
+This page describes a workaround to allow the native version to be run properly. It does come with some downsides - notably, the postcompiler's output can't be seen in the compile window, only through the log files - so we recommend trying the Windows version first in case the crash has been fixed in the version of Wine you're using.
 
-You can download linux build from [github actions](https://github.com/TeamSpen210/HammerAddons/actions) page. (You need to be sign in github to download it)
+> [!IMPORTANT]
+> This method doesn't seem to work if you are running Hammer through Proton (rather than standalone Wine). Attempting to do so results in mangled file paths and the needed `winepath` command being inaccessible.
 
-The secret is that you should launch it with the absolute path. Yes, not relative.\
-Example:\
-`/home/user/Downloads/HammerAddons/postcompiler/postcompiler $path_to_map # RIGHT`\
-`./postcompiler $path_to_map # WRONG`
+## Obtaining binaries
 
-Also you must set config file *hammeraddons.vdf* properly.\
-To generate config file just launch postcompiler once with any map path. One directory up hammeraddons.vdf will be generated. Move it to the "Portal 2" directory, and change this:\
-`"game" "P2" // "P2CE" for Community Edition`\
-`"gamedir" "portal2/"`
+Releases of HammerAddons do not currently include Linux builds of the postcompiler. Builds can be downlaoded from [GitHub Actions](https://github.com/TeamSpen210/HammerAddons/actions), although this requires you to have a GitHub account. You can also build the repository from source.
 
-## Hammer installation HA's postcompiler in doctor Frankenstein's way.
-My method full of very dirty hacks and very unoptimized.\
-But it works, and even allow you to launch it from Hammer's F9 window.\
+This tutorial assumes that the postcompiler executable is located in `<game folder>/bin/linux64/postcompiler/`. If you place it somewhere else, you will need to update the paths in the scripts accordingly.
 
-So we want to launch Linux application from Wine environment.\
-Fortunately for us WINE Is Not Emulator, so sandbox can be easily escaped, through `start /unix <path>`.\
-The problem is that hammer gives as path in Windows style, while we need them in Linux.\
-So we can just write the simple bash script that converts windows paths to linux.\
-`#!/bin/bash`\
-`final_arg=""`\
-`for arg in $@`\
-`do`\
-`    #echo $arg`\
-`    if [[ $arg == "-"* ]]`\
-`    then`\
-`        final_arg="${final_arg} ${arg}"`\
-`    else`\
-`        final_arg="$final_arg `winepath $arg`"`\
-`    fi`\
-`done`\
-`/home/user/Download/hammeraddons/postcompiler/postcompiler $final_arg # FULL ABSOLUTE PATH REQUIRED`\
-This script will convert all arguments which does not start with "-".
+## Setting up the scripts
 
-Unfortunately for us `/wait` flag in combination with `/unix` does not working. So if we want to launch script from hammer properly, we need to improvise.
+Create two files in `<game folder>/bin/` called `postcompiler.bat` and `postcompiler.sh`. They should contain the follwing:
 
-We cannot `/wait` linux process, but we can wait windows process.\
-So my solution is to make temporally file `C:\ensure.file` when postcompiler is finished, and continue compilation process only when we ensure, that this file exists.\
-For this we need to update our bash script and write .bat script.
+`postcompiler.bat`:
+```bat
+@echo off
+: Ensure file doesn't exist
+del C:\.postcompiler_done
+echo Running postcompiler, see log file for details...
+start /unix ./postcompiler.sh %*
+:loop
+if EXIST C:\.postcompiler_done (
+    del C:\.postcompiler_done
+) ELSE (
+    goto :loop
+)
+echo Postcompiler has exited.
+```
 
-BASH file `/home/user/.wine/drive_c/launch_postcompiler.sh`\
-`#!/bin/bash`\
-`export WINEPREFIX=/home/max/.wine # Actually doesn't matter postcompiler cannot launch from non-default prefix in my experience.`\
-`rm $WINEPREFIX/drive_c/ensure.file # Check that file does not exist`\
-`final_arg=""`\
-`for arg in $@`\
-`do`\
-`    #echo $arg`\
-`    if [[ $arg == "-"* ]]`\
-`    then`\
-`        final_arg="${final_arg} ${arg}"`\
-`    else`\
-`        final_arg="$final_arg $( winepath $arg )"`\
-`    fi`\
-`done`\
-`/home/max/Download/hammeraddons_post/postcompiler/postcompiler $final_arg`\
-`touch $WINEPREFIX/drive_c/ensure.file # Create file`
+`postcompiler.sh`:
+```bash
+#!/bin/bash
+export WINEPREFIX=$(pwd)/.wine/ # Change to your own wine prefix
+final_arg=""
+for arg in $@
+# Convert paths in arguments to Unix style
+do
+    if [[ $arg == "-"* ]]
+    then
+        final_arg="${final_arg} ${arg}"
+    else
+        final_arg="$final_arg $( winepath $arg )"
+    fi
+done
+./postcompiler $final_arg
+touch $WINEPREFIX/drive_c/.postcompiler_done # Create file to notify Wine we are done
+```
 
-BAT file `/home/user/.wine/drive_c/start.bat`\
-`start /unix C:\launch_postcompiler.sh %*`\
-`@echo off`\
-`:loop`\
-`if EXIST C:\ensure.file (`\
-`    del C:\ensure.file`\
-`) ELSE (`\
-`    goto :loop`\
-`)`
+These assume that the Wine prefix you are using for Hammer is located at `<game folder>/bin/.wine/`. If it isn't, you'll need to update the corresponding path in `postcompiler.sh`.
 
-The just open F9 hammer and add executable `C:\start.bat`\
-(Hammer will not show it because it's not exe, so you need to enter it manually)
+### What this does
+The Windows batch script, which runs inside Wine, calls the Linux bash script using `start /unix`. The bash script converts Windows-style paths into their corresponding Unix ones, then calls the postcompiler with those arguments.
 
-And this is how you can launch postcompiler from F9 window.
+Since it's not possible for Wine to wait for a native program run this way to exit, rather than exiting immediately, it waits for the file `.postcompiler_done` to be created in the root of the Wine prefix. The Linux side only creates this file after the postcompiler has finished running, allowing compilation to continue at that point.
 
-Also you WINEPREFIX should be default `.wine`.\
-And you should have drive which point to system root, because postcompiler want to drop some files into /tmp and use it in wine.
+# Setting up Hammer
 
-If you have suggestions feel free to say.
+In your Hammer compile configurations, add the postcompiler step just like for the [[standard installation|Installation#install-postcompiler]], but set the executable path to the `postcompiler.bat` script instead of the postcompiler executable directly. Hammer won't show it in the file selection window because it isn't an EXE file, so you'll need to enter the path manually. The parameters can be left the same.
+
+From here you can simply follow the [[normal installation guide's|Installation]] instructions for setting up the custom FGD, Hammer models, and configuring the postcompiler, as these will all be the same as on Windows.
