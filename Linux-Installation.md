@@ -5,11 +5,12 @@ This page describes a workaround to allow the native version to be run properly.
 > [!IMPORTANT]
 > This method doesn't seem to work if you are running Hammer through Proton (rather than standalone Wine). Attempting to do so results in mangled file paths and the needed `winepath` command being inaccessible.
 
+> [!note]
+> This tutorial assumes that the postcompiler executable is located in `<game folder>/bin/linux64/postcompiler/` and the Wine prefix Hammer is running in is located at `<game folder>/bin/.wine/`. If you are placing these elsewhere, you will need to update the paths in the scripts accordingly.
+
 ## Obtaining binaries
 
 Releases of HammerAddons do not currently include Linux builds of the postcompiler. Builds can be downlaoded from [GitHub Actions](https://github.com/TeamSpen210/HammerAddons/actions), although this requires you to have a GitHub account. You can also build the repository from source.
-
-This tutorial assumes that the postcompiler executable is located in `<game folder>/bin/linux64/postcompiler/` and the Wine prefix Hammer is running in is located at `<game folder>/bin/.wine/`. If you are placing these somewhere else, you will need to update the paths in the scripts accordingly.
 
 ## Setting up the scripts
 
